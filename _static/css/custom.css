@@ -1335,6 +1335,12 @@ p + .classref-constant {
     width: 100%;
 }
 
+/* Keep long API names and inline expressions within the reading column.
+   Code blocks and wide tables retain their own horizontal scrolling. */
+.rst-content {
+    overflow-wrap: anywhere;
+}
+
 /* Buttons */
 
 .btn-neutral {
