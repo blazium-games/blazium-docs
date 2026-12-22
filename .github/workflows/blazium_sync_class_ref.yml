@@ -56,12 +56,29 @@ jobs:
           test -f ./.engine-src/modules/jwttool/doc_classes/JWT.xml
           ./.engine-src/doc/tools/make_rst.py --color -o ./classes -l en ./.engine-src/doc/classes ./.engine-src/modules ./.engine-src/platform
 
+      - name: Pin the API reference version to its source
+        env:
+          ENGINE_SHA: ${{ steps.engine.outputs.rev_hash }}
+        run: |
+          python - <<'PY'
+          import ast, json, os
+          from pathlib import Path
+          module = ast.parse(Path(".engine-src/version.py").read_text(encoding="utf-8"))
+          base = next(ast.literal_eval(node.value) for node in module.body
+                      if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "docs")
+          reference = {"blazium": os.environ["LATEST_TAG"].removeprefix("v"),
+                       "base": base, "revision": os.environ["ENGINE_SHA"]}
+          Path("class-reference.json").write_text(json.dumps(reference, indent=2) + "\n")
+          PY
+
       - name: Submit a pull-request
         uses: peter-evans/create-pull-request@v7
         with:
           commit-message: 'classref: Sync with current ${{ env.LATEST_TAG }} branch (${{ steps.engine.outputs.rev_hash_short }})'
           branch: 'classref/sync-${{ steps.engine.outputs.rev_hash_short }}'
-          add-paths: './classes'
+          add-paths: |
+            ./classes
+            ./class-reference.json
           delete-branch: true
 
           # Configure the commit author.

@@ -2,6 +2,9 @@
 #
 # Blazium Engine documentation build configuration file
 
+import json
+from pathlib import Path
+
 import sphinx
 import sphinx_rtd_theme
 import sys
@@ -14,6 +17,7 @@ needs_sphinx = "8.1"
 # Sphinx extension module names and templates location
 sys.path.append(os.path.abspath("_extensions"))
 extensions = [
+    "published_docs",
     "sphinx_tabs.tabs",
     "notfound.extension",
     "sphinxext.opengraph",
@@ -98,9 +102,10 @@ author = "Blazium community, Juan Linietsky, Ariel Manzur and the Godot communit
 
 # Version info for the project, acts as replacement for |version| and |release|
 # The short X.Y version
-version = os.getenv("READTHEDOCS_VERSION", "4.4")
+reference = json.loads(Path(__file__).with_name("class-reference.json").read_text(encoding="utf-8"))
+version = reference["base"]
 # The full version, including alpha/beta/rc tags
-release = version
+release = reference["blazium"]
 
 # Parse Sphinx tags passed from RTD via environment
 env_tags = os.getenv("SPHINX_TAGS")
@@ -167,6 +172,8 @@ highlight_language = "gdscript"
 
 # -- Options for HTML output ----------------------------------------------
 
+html_baseurl = "https://docs.blazium.app/"
+ogp_site_url = html_baseurl
 html_theme = "sphinx_rtd_theme"
 if on_rtd:
     using_rtd_theme = True
@@ -187,7 +194,7 @@ html_theme_options = {
 # Edit on GitHub options: https://docs.readthedocs.io/en/latest/guides/edit-source-links-sphinx.html
 html_context = {
     "display_github": not is_i18n,  # Integrate GitHub
-    "github_user": "blazium-engine",  # Username
+    "github_user": "blazium-games",  # Username
     "github_repo": "blazium-docs",  # Repo name
     "github_version": "blazium-dev",  # Version for Edit on GitHub - keep `blazium-dev` for 4.x branches
     "conf_py_path": "/",  # Path in the checkout to the docs root
@@ -200,15 +207,15 @@ html_context = {
     # Set this to `True` when in the `latest` branch to clearly indicate to the reader
     # that they are not reading the `stable` documentation.
     "godot_is_latest": False,
-    "godot_version": "4.3.X",
-    "blazium_version": "0.6.725",
+    "godot_version": version,
+    "blazium_version": release,
     # Enables a banner that displays the up-to-date status of each article.
     "godot_show_article_status": True,
     # Display user-contributed notes at the bottom of pages that don't have `:allow_comments: False` at the top.
     "godot_show_article_comments": False, #on_rtd and not is_i18n,
 }
 
-html_title = supported_languages[language] % ( html_context["blazium_version"] + " (" + version + ")" )
+html_title = supported_languages[language] % release
 
 html_logo = "img/docs_logo.svg"
 
@@ -228,8 +235,6 @@ if not on_rtd:
 
 html_js_files = [
     "js/custom.js",
-    ('https://plausible.godot.foundation/js/script.file-downloads.outbound-links.js',
-     {'defer': 'defer', 'data-domain': 'godotengine.org'}),
 ]
 
 # Output file base name for HTML help builder
