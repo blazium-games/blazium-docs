@@ -24,6 +24,7 @@ in other sections where appropriate. For example, the :ref:`animation editor
    project_manager
    inspector_dock
    project_settings
+   ai_agents
    script_editor
    default_key_mapping
    customizing_editor
