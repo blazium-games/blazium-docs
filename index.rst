@@ -31,6 +31,9 @@ to this documentation, we recommend that you read the
 :ref:`introduction page <doc_about_intro>` to get an overview of what this
 documentation has to offer.
 
+The API reference covers Blazium Engine |release|, based on Godot |version|.
+For current editor downloads, see the `engine download page <https://blazium.app/download>`__.
+
 The table of contents in the sidebar should let you easily access the documentation
 for your topic of interest. You can also use the search function in the top-left corner.
 
@@ -43,7 +46,7 @@ tutorials and class reference. If you don't understand something, or cannot find
 what you are looking for in the docs, help us make the documentation better
 by letting us know!
 
-We haven't set up translated docs yet, so either submit an issue or pull request on the `GitHub repository <https://github.com/blazium-engine/blazium-docs/issues>`_
+We haven't set up translated docs yet, so either submit an issue or pull request on the `GitHub repository <https://github.com/blazium-games/blazium-docs/issues>`_
 or check the `Godot translated documentation <https://hosted.weblate.org/engage/godot-engine/>`_.
 Help them and us translate docs into your language over there or talk to us on the
 `Blazium Discord <https://chat.blazium.app/>`_!

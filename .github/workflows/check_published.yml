@@ -1,0 +1,31 @@
+name: Check published documentation
+on:
+  push:
+    branches: [blazium-dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-published-docs
+  cancel-in-progress: true
+
+jobs:
+  public-docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the hosting platform to publish the API reference
+        run: |
+          version=$(python -c 'import json; print(json.load(open("class-reference.json"))["blazium"])')
+          for attempt in {1..45}; do
+            if curl -fsS --max-time 20 https://docs.blazium.app/llms.txt | grep -Fq "Blazium $version"; then
+              exit 0
+            fi
+            sleep 40
+          done
+          exit 1
+      - name: Check every published document and discovery file
+        run: python _tools/check_discovery.py
