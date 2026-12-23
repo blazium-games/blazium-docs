@@ -18,6 +18,7 @@ needs_sphinx = "8.1"
 sys.path.append(os.path.abspath("_extensions"))
 extensions = [
     "published_docs",
+    "offline_epub",
     "sphinx_tabs.tabs",
     "notfound.extension",
     "sphinxext.opengraph",
