@@ -48,6 +48,7 @@ def publish_indexes(app, error):
         "about/system_requirements",
         "getting_started/first_2d_game/index",
         "getting_started/first_3d_game/index",
+        "tutorials/editor/ai_agents",
         "classes/index",
     ]
     urls = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
