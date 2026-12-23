@@ -1,5 +1,6 @@
 """Keep the EPUB package independent of the website layout and navigation aliases."""
 
+import re
 from html import unescape
 from urllib.parse import unquote
 
@@ -21,6 +22,22 @@ def _offline_head(app, name, template, context, doctree):
     # The EPUB theme already declares its charset and viewport. The website's
     # Open Graph descriptions can contain raw '<' from class hierarchies.
     context["metatags"] = ""
+    body = context.get("body")
+    if not isinstance(body, str):
+        return
+    # Documentation examples can include legacy HTML. Retain the example
+    # while making its rendered markup valid in a reading system.
+    body = body.replace("<center>", '<div style="text-align: center">').replace("</center>", "</div>")
+    if name == "tutorials/platform/web/html5_shell_classref":
+        # The JS domain embeds a multi-paragraph parameter description
+        # inside its own paragraph. Keep all of the inner blocks.
+        body = re.sub(
+            r"(<li><p><strong>[^<]+</strong>[^\n]+? -- )(<p>.+?</p>)\s*</p></li>",
+            r"\1</p>\2</li>",
+            body,
+            flags=re.DOTALL,
+        )
+    context["body"] = body
 
 
 class OfflineEpubBuilder(Epub3Builder):
@@ -40,7 +57,14 @@ class OfflineEpubBuilder(Epub3Builder):
         for ref in doctree.findall(nodes.reference):
             uri = ref.get("refuri", "")
             path, _, fragment = uri.partition("#")
-            if path.endswith(".html"):
+            if uri in {"res://", "http://", "https://"}:
+                # A bare scheme in a class description is an example, not a URL.
+                ref.replace_self(list(ref.children))
+            elif path.endswith(".webp") and len(ref) == 1 and isinstance(ref[0], nodes.image):
+                # Keep the embedded image without a separate navigation
+                # target that would require an XHTML fallback.
+                ref.replace_self(list(ref.children))
+            elif path.endswith(".html"):
                 target = docname_join(docname, unquote(path[:-5]))
                 if target in self.env.found_docs:
                     fragment = _RENAMED_SECTIONS.get((target, fragment), fragment)
@@ -49,6 +73,14 @@ class OfflineEpubBuilder(Epub3Builder):
                 # Some generated external targets include their markup prefix.
                 ref["refuri"] = "https://" + uri.partition("[url=https://")[2]
         super().write_doc(docname, doctree)
+
+    def build_toc(self):
+        super().build_toc()
+        # Sphinx assigns different play orders to repeated targets. EPUB 3
+        # permits omitting this legacy attribute in the NCX. Keep all links.
+        toc = self.outdir / "toc.ncx"
+        text = toc.read_text(encoding="utf-8")
+        toc.write_text(re.sub(r' playOrder="[0-9]+"', "", text), encoding="utf-8")
 
     def build_content(self):
         # Sphinx keys the manifest by filenames, but the TOC uses escaped
