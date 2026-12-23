@@ -45,6 +45,36 @@ if "pdf" in sys.argv or "-b pdf" in " ".join(sys.argv):
         if len(books) > 1 and books[-1][1] == app.config.project and books[-1][4:] == ("manual",):
             books.pop()
 
+    def _pdf_fallbacks(app, doctree, docname):
+        if app.builder.name != "pdf":
+            return
+        from docutils import nodes
+
+        # The built-in PDF fonts draw the chain emoji as a black square.
+        # Replace only the label, leaving the reference and destination intact.
+        for link in doctree.findall(nodes.reference):
+            if link.astext() == "\N{LINK SYMBOL}":
+                link.clear()
+                link += nodes.Text("[link]")
+
+        # rst2pdf cannot rasterize the command-line guide's inline SVG badges.
+        badges = {
+            "tutorials/editor/img/template_release.svg": "All",
+            "tutorials/editor/img/template_debug.svg": "Debug",
+            "tutorials/editor/img/editor.svg": "Editor",
+        }
+        for image in doctree.findall(nodes.image):
+            label = badges.get(image.get("uri"))
+            if label:
+                image.replace_self(nodes.strong("", f"[{label}]"))
+
+        # rst2pdf checks for line breaks before it trims the expression.
+        for formula in doctree.findall(nodes.math_block):
+            text = formula.astext()
+            if "\n" in text and "\n" not in text.strip():
+                formula.clear()
+                formula += nodes.Text(text.strip())
+
     def _check_pdf(app, exception):
         if app.builder.name != "pdf" or exception is not None:
             return
@@ -63,6 +93,7 @@ if "pdf" in sys.argv or "-b pdf" in " ".join(sys.argv):
         # treats its padding as a negative width unless compatibility bit 1 is set.
         rl_config.allowTableBoundsErrors |= 2
         app.connect("env-updated", _prepare_pdf)
+        app.connect("doctree-resolved", _pdf_fallbacks)
         app.connect("build-finished", _check_pdf)
 
 pdf_documents = [('index', u'BlaziumEngine', u'Blazium Engine Documentation', u'Blazium community, Juan Linietsky, Ariel Manzur and the Godot community'),]
