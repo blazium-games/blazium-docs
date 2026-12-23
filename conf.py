@@ -18,6 +18,7 @@ needs_sphinx = "8.1"
 sys.path.append(os.path.abspath("_extensions"))
 extensions = [
     "published_docs",
+    "offline_epub",
     "sphinx_tabs.tabs",
     "notfound.extension",
     "sphinxext.opengraph",
@@ -28,6 +29,41 @@ extensions = [
 # rst2pdf is not safe for parallel writing, so we only load it when building PDFs
 if "pdf" in sys.argv or "-b pdf" in " ".join(sys.argv):
     extensions.append("rst2pdf.pdfbuilder")
+
+    pdf_fit_mode = "shrink"
+
+    def _prepare_pdf(app, env):
+        if app.builder.name != "pdf":
+            return
+        # rst2pdf uses version for the cover. Keep the upstream version during
+        # source substitution, then label the finished book with our release.
+        app.config.version = app.config.release
+
+        # rst2pdf also appends a default manual even when a book is configured.
+        # Avoid rendering the same tree twice in one memory-intensive process.
+        books = app.config.pdf_documents
+        if len(books) > 1 and books[-1][1] == app.config.project and books[-1][4:] == ("manual",):
+            books.pop()
+
+    def _check_pdf(app, exception):
+        if app.builder.name != "pdf" or exception is not None:
+            return
+        from sphinx.errors import SphinxError
+
+        # rst2pdf can log an exception and leave an empty file with exit status 0.
+        for _, target, *_ in app.config.pdf_documents:
+            path = Path(app.outdir) / (target + ".pdf")
+            if not path.is_file() or not path.stat().st_size:
+                raise SphinxError(f"Missing or empty PDF output: {path}")
+
+    def setup(app):
+        from reportlab import rl_config
+
+        # rst2pdf uses a zero-width spacer column in split tables. ReportLab 5
+        # treats its padding as a negative width unless compatibility bit 1 is set.
+        rl_config.allowTableBoundsErrors |= 2
+        app.connect("env-updated", _prepare_pdf)
+        app.connect("build-finished", _check_pdf)
 
 pdf_documents = [('index', u'BlaziumEngine', u'Blazium Engine Documentation', u'Blazium community, Juan Linietsky, Ariel Manzur and the Godot community'),]
 
