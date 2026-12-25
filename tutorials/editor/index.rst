@@ -56,19 +56,6 @@ the Android port has a certain amount of caveats you should be aware of.
 
    using_the_android_editor
 
-Web editor
-----------
-
-Godot offers an HTML5 version of the editor running entirely in your browser. No
-download is required to use it, but it has a certain amount of caveats you
-should be aware of.
-
-.. toctree::
-   :maxdepth: 1
-   :name: toc-web-editor
-
-   using_the_web_editor
-
 Advanced features
 -----------------
 

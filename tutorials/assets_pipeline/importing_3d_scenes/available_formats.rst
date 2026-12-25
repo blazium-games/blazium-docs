@@ -135,8 +135,8 @@ as the glTF import process, but with an extra step at the beginning.
     When working in a team, keep in mind using ``.blend`` files in your project
     will require *all* team members to have Blender installed. While Blender is
     a free download, this may add friction when working on the project.
-    ``.blend`` import is also not available on the Android and web editors, as
-    these platforms can't call external programs.
+    ``.blend`` import is also not available on the Android editor, as
+    this platform can't call external programs.
 
     If this is problematic, consider using glTF scenes exported from Blender
     instead.
