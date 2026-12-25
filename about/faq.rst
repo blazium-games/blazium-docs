@@ -45,7 +45,6 @@ Which platforms are supported by Blazium?
 * macOS
 * Linux, \*BSD
 * Android (experimental)
-* `Web <https://editor.blazium.app/>`__ (experimental)
 
 **For exporting your games:**
 

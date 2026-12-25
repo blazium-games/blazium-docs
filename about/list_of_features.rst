@@ -24,11 +24,11 @@ Platforms
 - macOS (x86 and ARM, 64-bit only).
 - Linux (x86 and ARM, 64-bit and 32-bit).
 - Android (editor support is experimental).
-- :ref:`Web browsers <doc_using_the_web_editor>`.
 
 **Runs exported projects:**
 
 - iOS.
+- Web browsers.
 - :ref:`Consoles <doc_consoles>`.
 
 Blazium aims to be as platform-independent as possible and can be

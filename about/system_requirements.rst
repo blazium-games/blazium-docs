@@ -48,7 +48,6 @@ Desktop or laptop PC - Minimum
 |                      |   - *Example: Intel HD Graphics 2500 (Ivy Bridge), AMD Radeon R5 Graphics (Kaveri)*     |
 +----------------------+-----------------------------------------------------------------------------------------+
 | **RAM**              | - **Native editor:** 4 GB                                                               |
-|                      | - **Web editor:** 8 GB                                                                  |
 +----------------------+-----------------------------------------------------------------------------------------+
 | **Storage**          | 200 MB (used for the executable, project files and cache).                              |
 |                      | Exporting projects requires downloading export templates separately                     |
@@ -56,7 +55,6 @@ Desktop or laptop PC - Minimum
 +----------------------+-----------------------------------------------------------------------------------------+
 | **Operating system** | - **Native editor:** Windows 7, macOS 10.13 (Compatibility) or                          |
 |                      |   macOS 10.15 (Forward+/Mobile), Linux distribution released after 2016                 |
-|                      | - **Web editor:** Firefox 79, Chrome 68, Edge 79, Safari 15.2, Opera 64                 |
 +----------------------+-----------------------------------------------------------------------------------------+
 
 .. note::
@@ -94,15 +92,12 @@ Mobile device (smartphone/tablet) - Minimum
 |                      |   - *Example: Qualcomm Adreno 306, Mali-T628 MP6*                                       |
 +----------------------+-----------------------------------------------------------------------------------------+
 | **RAM**              | - **Native editor:** 3 GB                                                               |
-|                      | - **Web editor:** 6 GB                                                                  |
 +----------------------+-----------------------------------------------------------------------------------------+
 | **Storage**          | 200 MB (used for the executable, project files and cache)                               |
 |                      | Exporting projects requires downloading export templates separately                     |
 |                      | (1.3 GB after installation)                                                             |
 +----------------------+-----------------------------------------------------------------------------------------+
 | **Operating system** | - **Native editor:** Android 6.0 (Compatibility) or Android 9.0 (Forward+/Mobile)       |
-|                      | - **Web editor:** Firefox 79, Chrome 88, Edge 79, Safari 15.2, Opera 64,                |
-|                      |   Samsung Internet 15                                                                   |
 +----------------------+-----------------------------------------------------------------------------------------+
 
 These are the **recommended** specifications to get a smooth experience with the
@@ -137,13 +132,11 @@ Desktop or laptop PC - Recommended
 |                      |   - *Example: NVIDIA GeForce GTX 650 (Kepler), AMD Radeon HD 7750 (GCN 1.0)*                |
 +----------------------+---------------------------------------------------------------------------------------------+
 | **RAM**              | - **Native editor:** 8 GB                                                                   |
-|                      | - **Web editor:** 12 GB                                                                     |
 +----------------------+---------------------------------------------------------------------------------------------+
 | **Storage**          | 1.5 GB (used for the executable, project files, all export templates and cache)             |
 +----------------------+---------------------------------------------------------------------------------------------+
 | **Operating system** | - **Native editor:** Windows 10, macOS 10.15,                                               |
 |                      |   Linux distribution released after 2020                                                    |
-|                      | - **Web editor:** Latest version of Firefox, Chrome, Edge, Safari, Opera                    |
 +----------------------+---------------------------------------------------------------------------------------------+
 
 Mobile device (smartphone/tablet) - Recommended
@@ -169,13 +162,10 @@ Mobile device (smartphone/tablet) - Recommended
 |                      |   - *Example: Qualcomm Adreno 630, Mali-G72 MP18*                                       |
 +----------------------+-----------------------------------------------------------------------------------------+
 | **RAM**              | - **Native editor:** 6 GB                                                               |
-|                      | - **Web editor:** 8 GB                                                                  |
 +----------------------+-----------------------------------------------------------------------------------------+
 | **Storage**          | 1.5 GB (used for the executable, project files, all export templates and cache)         |
 +----------------------+-----------------------------------------------------------------------------------------+
 | **Operating system** | - **Native editor:** Android 9.0                                                        |
-|                      | - **Web editor:** Latest version of Firefox, Chrome, Edge, Safari, Opera,               |
-|                      |   Samsung Internet                                                                      |
 +----------------------+-----------------------------------------------------------------------------------------+
 
 Exported Blazium project
