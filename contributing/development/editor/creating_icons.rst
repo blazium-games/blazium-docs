@@ -18,7 +18,7 @@ Clone the ``blazium`` repository containing all the editor icons:
 
 .. code-block:: bash
 
-    git clone https://github.com/blazium-engine/blazium.git
+    git clone https://github.com/blazium-games/blazium.git
 
 The icons must be created in a vector graphics editor in SVG format. There are
 two main requirements to follow:
@@ -38,7 +38,7 @@ Color conversion for light editor themes
 
 If the user has configured their editor to use a light theme, Blazium will
 convert the icon's colors based on a
-`set of predefined color mappings <https://github.com/blazium-engine/blazium/blob/blazium-dev/editor/themes/editor_color_map.cpp>`__.
+`set of predefined color mappings <https://github.com/blazium-games/blazium/blob/blazium-dev/editor/themes/editor_color_map.cpp>`__.
 This is to ensure the icon always displays with a sufficient contrast rate.
 Try to restrict your icon's color palette to colors found in the list above.
 Otherwise, your icon may become difficult to read on a light background.
@@ -86,4 +86,4 @@ If icons don't appear in the editor, make sure that:
 References
 ~~~~~~~~~~
 
--  `editor/icons <https://github.com/blazium-engine/blazium/tree/blazium-dev/editor/icons>`__
+-  `editor/icons <https://github.com/blazium-games/blazium/tree/blazium-dev/editor/icons>`__
