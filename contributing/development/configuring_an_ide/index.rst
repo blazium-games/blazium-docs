@@ -5,7 +5,7 @@
 Configuring an IDE
 ==================
 
-We assume that you have already `cloned <https://github.com/blazium-engine/blazium>`_
+We assume that you have already `cloned <https://github.com/blazium-games/blazium>`_
 and :ref:`compiled <toc-devel-compiling>` Blazium.
 
 You can easily develop Blazium with any text editor and by invoking ``scons``

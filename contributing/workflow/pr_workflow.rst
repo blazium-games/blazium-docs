@@ -26,12 +26,12 @@ organization of Blazium's Git repository.
 Git source repository
 ---------------------
 
-The `repository on GitHub <https://github.com/blazium-engine/blazium>`_ is a
+The `repository on GitHub <https://github.com/blazium-games/blazium>`_ is a
 `Git <https://git-scm.com>`_ code repository together with an embedded
 issue tracker and PR system.
 
 .. note:: If you are contributing to the documentation, its repository can
-          be found `here <https://github.com/blazium-engine/blazium-docs>`_.
+          be found `here <https://github.com/blazium-games/blazium-docs>`_.
 
 The Git version control system is the tool used to keep track of successive
 edits to the source code - to contribute efficiently to Blazium, learning the
@@ -71,7 +71,7 @@ The branches on the Git repository are organized as follows:
 Forking and cloning
 -------------------
 
-The first step is to *fork* the `blazium-engine/blazium <https://github.com/blazium-engine/blazium>`_
+The first step is to *fork* the `blazium-games/blazium <https://github.com/blazium-games/blazium>`_
 repository on GitHub. To do so, you will need to have a GitHub account and to
 be logged in. In the top right corner of the repository's GitHub page, you
 should see the "Fork" button as shown below:
@@ -109,11 +109,11 @@ We will start by setting up a reference to the original repository that we forke
 
 ::
 
-    git remote add upstream https://github.com/blazium-engine/blazium
+    git remote add upstream https://github.com/blazium-games/blazium
     git fetch upstream
 
 This will create a reference named ``upstream`` pointing to the original
-``blazium-engine/blazium`` repository. This will be useful when you want to pull new
+``blazium-games/blazium`` repository. This will be useful when you want to pull new
 commits from its ``blazium-dev`` branch to update your fork. You have another
 remote reference named ``origin``, which points to your fork (``USERNAME/blazium``).
 
@@ -366,7 +366,7 @@ commits behind, if your ``blazium-dev`` branch was out of sync with the upstream
 .. image:: img/github_fork_make_pr.png
 
 On that line, there is a "Pull request" link. Clicking it will open a form
-that will let you issue a pull request on the ``blazium-engine/blazium`` upstream
+that will let you issue a pull request on the ``blazium-games/blazium`` upstream
 repository. It should show you your two commits, and state "Able to merge".
 If not (e.g. it has way more commits, or says there are merge conflicts),
 don't create the PR yet, something went wrong. Go to our
