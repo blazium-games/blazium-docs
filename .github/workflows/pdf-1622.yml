@@ -1,0 +1,34 @@
+name: Verify engine PDF without publishing
+on:
+  push:
+    branches: [verify/engine-docs-pdf-1622-1ffc4134]
+permissions:
+  contents: read
+jobs:
+  pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the documentation requirements
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libcairo2-dev poppler-utils
+          python -m venv .venv
+          source .venv/bin/activate
+          python -m pip install -r requirements.txt
+          python -m pip check
+          python -c "from importlib.metadata import version; assert version('svglib') == '2.5.0'"
+      - name: Build the complete PDF as in the release workflow
+        run: |
+          source .venv/bin/activate
+          sphinx-build -b pdf . _build/pdf > "$RUNNER_TEMP/pdf.log" 2>&1 || { tail -60 "$RUNNER_TEMP/pdf.log"; exit 1; }
+          tail -5 "$RUNNER_TEMP/pdf.log"
+          pdf=_build/pdf/BlaziumEngine.pdf
+          test -s "$pdf"
+          pdfinfo "$pdf"
+          sha256sum "$pdf"
+          test "$(pdfinfo "$pdf" | awk '/^Pages:/ {print $2}')" -gt 100
+          pdftotext -f 1 -l 5 "$pdf" - | grep -i 'Blazium' | head -3
