@@ -19,13 +19,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install doctl
-        uses: digitalocean/action-doctl@v2
-        with:
-          token: ${{ secrets.DO_API_KEY }}
-
+      # DO_API_KEY is a registry login. It cannot make another one, which is what doctl tries.
       - name: Log in to DigitalOcean Container Registry
-        run: doctl registry login
+        env:
+          REGISTRY_TOKEN: ${{ secrets.DO_API_KEY }}
+        run: printf '%s' "$REGISTRY_TOKEN" | docker login registry.digitalocean.com --username "$REGISTRY_TOKEN" --password-stdin
 
       - name: Build Docker image
         run: |
